@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}SmartFit AI - Calorie Intake & Burn Predictor{% endblock %}
+
+{% block public_content %}
+<header class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6" data-aos="fade-right">
+                <h1 class="hero-title text-color">
+                    Predict Calories.<br>
+                    Track Nutrition.<br>
+                    <span class="text-gradient-accent">Optimize Vitals.</span>
+                </h1>
+                <p class="fs-5 text-muted mb-4">
+                    Elevate your physical conditioning using clinical diagnostics and machine learning regression systems. 
+                    Compute calorie metrics, analyze metabolic stats, and export professional reports.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-custom btn-custom-primary btn-lg">Start Free Trial</a>
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-custom btn-custom-secondary btn-lg">Log In</a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center" data-aos="fade-left">
+                <!-- High-quality fitness visual -->
+                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=600&auto=format&fit=crop" 
+                     alt="SmartFit Hero Image" 
+                     class="img-fluid rounded-4 shadow-lg floating-img border" 
+                     style="max-width: 85%; border-color: var(--border-color);">
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="py-5" style="background: var(--bg);">
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="fw-bold fs-1 text-color">Engineered Platform Highlights</h2>
+            <p class="text-muted fs-5">Powered by advanced data analytics and predictive ML modeling.</p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Feature 1 -->
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                <div class="glass-card h-100">
+                    <div class="icon-box mb-4 bg-gradient-accent rounded-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; color: white;">
+                        <i class="fas fa-brain fs-3"></i>
+                    </div>
+                    <h4 class="fw-bold text-color">AI Calorie Predictor</h4>
+                    <p class="text-muted">Predict calories burned during workouts using Scikit-Learn regression models trained on physiological vitals datasets.</p>
+                </div>
+            </div>
+            
+            <!-- Feature 2 -->
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                <div class="glass-card h-100">
+                    <div class="icon-box mb-4 bg-gradient-primary rounded-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; color: white;">
+                        <i class="fas fa-chart-pie fs-3"></i>
+                    </div>
+                    <h4 class="fw-bold text-color">Detailed Analytics</h4>
+                    <p class="text-muted">Monitor macronutrient inputs, energy budgets, and net values with interactive widgets rendered using Chart.js.</p>
+                </div>
+            </div>
+            
+            <!-- Feature 3 -->
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                <div class="glass-card h-100">
+                    <div class="icon-box mb-4 bg-gradient-accent rounded-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; color: white;">
+                        <i class="fas fa-file-medical fs-3"></i>
+                    </div>
+                    <h4 class="fw-bold text-color">Clinical PDF Exports</h4>
+                    <p class="text-muted">Download professional hospital-style fitness evaluations complete with metabolic data and target plans.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-4 border-top" style="background: var(--bg); border-color: var(--border-color);">
+    <div class="container text-center text-muted">
+        <p class="mb-0">© 2026 SmartFit Health Analytics. Created for Academic Engineering Evaluation.</p>
+    </div>
+</footer>
+{% endblock %}

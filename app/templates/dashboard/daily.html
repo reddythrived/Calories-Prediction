@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Daily Activity Summary - SmartFit AI{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4" data-aos="fade-down">
+    <h3 class="fw-bold text-color">Daily Detailed Summary</h3>
+    <a href="{{ url_for('dashboard.index') }}" class="btn btn-custom btn-custom-secondary btn-sm"><i class="fas fa-arrow-left"></i> Back to Console</a>
+</div>
+
+<div class="row g-4">
+    <!-- Logged Foods -->
+    <div class="col-lg-6" data-aos="fade-right">
+        <div class="glass-card">
+            <h5 class="text-color fw-bold border-bottom pb-2 mb-3">Today's Nutrition Log</h5>
+            <div class="table-responsive">
+                <table class="table align-middle text-color">
+                    <thead>
+                        <tr class="text-muted small">
+                            <th>Meal Type</th>
+                            <th>Food Item</th>
+                            <th>Qty</th>
+                            <th>Calories</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in foods %}
+                            <tr class="small border-bottom border-light border-opacity-5">
+                                <td><span class="badge bg-secondary">{{ item.meal_type }}</span></td>
+                                <td class="fw-bold">{{ item.food_name }}</td>
+                                <td>{{ item.quantity }} portion(s)</td>
+                                <td class="text-success fw-bold">{{ item.calories * item.quantity }} kcal</td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4 small">No food logs recorded today.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Logged Exercise predictions -->
+    <div class="col-lg-6" data-aos="fade-left">
+        <div class="glass-card">
+            <h5 class="text-color fw-bold border-bottom pb-2 mb-3">Today's Active Predictions</h5>
+            <div class="table-responsive">
+                <table class="table align-middle text-color">
+                    <thead>
+                        <tr class="text-muted small">
+                            <th>Exercise</th>
+                            <th>Duration</th>
+                            <th>Heart Rate</th>
+                            <th>Predicted Burn</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in predictions %}
+                            <tr class="small border-bottom border-light border-opacity-5">
+                                <td class="fw-bold">{{ item.exercise_type }}</td>
+                                <td>{{ item.duration }} mins</td>
+                                <td>{{ item.heart_rate }} BPM</td>
+                                <td class="text-warning fw-bold">{{ item.predicted_calories }} kcal</td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4 small">No workouts predicted today.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

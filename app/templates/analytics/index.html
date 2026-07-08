@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Progress Analytics - SmartFit AI{% endblock %}
+
+{% block content %}
+<div class="mb-4" data-aos="fade-down">
+    <h3 class="fw-bold text-color"><i class="fas fa-chart-line text-gradient-accent me-2"></i>Your Progress Analytics</h3>
+    <p class="text-muted small">Track your calorie consumption, burn history, and macro distributions over time.</p>
+</div>
+
+<!-- Weekly Calorie Chart -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-8" data-aos="fade-right">
+        <div class="glass-card">
+            <h5 class="text-color fw-bold mb-3">7-Day Calorie Balance</h5>
+            <div style="position: relative; height: 300px;">
+                <canvas id="caloriesTrendChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4" data-aos="fade-left">
+        <div class="glass-card h-100">
+            <h5 class="text-color fw-bold mb-3">Macronutrient Split</h5>
+            <div style="position: relative; height: 280px;" class="d-flex align-items-center justify-content-center">
+                <canvas id="macrosChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- EDA Plots from ML Training -->
+<div class="row g-4 mb-4" data-aos="fade-up">
+    <div class="col-12">
+        <h4 class="fw-bold text-color mb-3"><i class="fas fa-microscope text-gradient-accent me-2"></i>AI Model Training Insights</h4>
+        <p class="text-muted small">Exploratory analysis visualizations generated from the calorie prediction model training phase.</p>
+    </div>
+
+    <div class="col-md-6">
+        <div class="glass-card text-center">
+            <h6 class="text-color fw-bold mb-3">Calorie Distribution (Training Data)</h6>
+            <img src="{{ url_for('static', filename='ml_plots/calories_dist.png') }}" 
+                 class="img-fluid rounded-3" alt="Calories distribution" 
+                 onerror="this.parentElement.innerHTML='<p class=\'text-muted small py-4\'>Plot will appear after model is trained.</p>'">
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="glass-card text-center">
+            <h6 class="text-color fw-bold mb-3">Heart Rate vs Calories Burned</h6>
+            <img src="{{ url_for('static', filename='ml_plots/hr_vs_calories.png') }}" 
+                 class="img-fluid rounded-3" alt="Heart Rate scatter plot"
+                 onerror="this.parentElement.innerHTML='<p class=\'text-muted small py-4\'>Plot will appear after model is trained.</p>'">
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="glass-card text-center">
+            <h6 class="text-color fw-bold mb-3">Feature Correlation Heatmap</h6>
+            <img src="{{ url_for('static', filename='ml_plots/correlation_matrix.png') }}" 
+                 class="img-fluid rounded-3" alt="Feature correlation matrix"
+                 onerror="this.parentElement.innerHTML='<p class=\'text-muted small py-4\'>Plot will appear after model is trained.</p>'">
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="glass-card text-center">
+            <h6 class="text-color fw-bold mb-3">Feature Importance (AI Model)</h6>
+            <img src="{{ url_for('static', filename='ml_plots/feature_importance.png') }}" 
+                 class="img-fluid rounded-3" alt="Feature importance"
+                 onerror="this.parentElement.innerHTML='<p class=\'text-muted small py-4\'>Plot will appear after model is trained.</p>'">
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

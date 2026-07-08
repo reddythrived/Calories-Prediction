@@ -1,0 +1,267 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - SmartFit Health Analytics{% endblock %}
+
+{% block content %}
+<!-- Welcome Vitals & Health Score Row -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-8" data-aos="fade-right">
+        <div class="glass-card bg-gradient-primary text-white border-0 h-100 d-flex flex-column justify-content-between py-4">
+            <div>
+                <span class="badge bg-white text-dark mb-3 fw-bold">Active Fitness Session</span>
+                <h2 class="fw-bold">Greetings, {{ current_user.name }}!</h2>
+                <p class="opacity-75">
+                    Your current profile is configured for **{{ current_user.goal }}**. 
+                    Your daily calories are calculated below using your custom health vitals:
+                </p>
+            </div>
+            <div class="row g-3 mt-3">
+                <div class="col-sm-4 border-end border-white border-opacity-10">
+                    <span class="small opacity-75 d-block">Resting Calories Burned</span>
+                    <span class="fs-4 fw-bold">{{ stats.bmr }} <font size=2>kcal</font></span>
+                </div>
+                <div class="col-sm-4 border-end border-white border-opacity-10">
+                    <span class="small opacity-75 d-block">Maintenance Calorie Needs</span>
+                    <span class="fs-4 fw-bold">{{ stats.tdee }} <font size=2>kcal</font></span>
+                </div>
+                <div class="col-sm-4">
+                    <span class="small opacity-75 d-block">Target Intake (Goal-Based)</span>
+                    <span class="fs-4 fw-semibold text-warning">{{ stats.daily_requirement }} <font size=2>kcal</font></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4" data-aos="fade-left">
+        <div class="glass-card text-center h-100 d-flex flex-column justify-content-center">
+            <h5 class="text-color fw-bold mb-3">Overall Health Score</h5>
+            
+            <div class="score-circle" style="--score: {{ stats.health_score }};">
+                {{ stats.health_score }}
+            </div>
+            
+            <p class="text-muted small mb-0">
+                Score based on BMI status, daily caloric balance, water intake, and exercise metrics.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Daily Tracking Vitals Cards -->
+<div class="row g-4 mb-4">
+    <!-- Consumed -->
+    <div class="col-sm-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+        <div class="glass-card">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="text-muted small fw-semibold">Calories Consumed</span>
+                <i class="fas fa-utensils text-success fs-4"></i>
+            </div>
+            <h3 class="fw-bold text-color mb-1">{{ stats.total_consumed }} <small class="fs-6 text-muted">kcal</small></h3>
+            <div class="progress" style="height: 6px; background-color: var(--border-color);">
+                {% set intake_percent = (stats.total_consumed / stats.daily_requirement) * 100 %}
+                {% set intake_width = intake_percent if intake_percent < 100 else 100 %}
+                <div class="progress-bar bg-success" style="width: {{ intake_width }}%"></div>
+            </div>
+            <span class="small text-muted mt-2 d-block">Goal: {{ stats.daily_requirement }} kcal</span>
+        </div>
+    </div>
+    
+    <!-- Burned -->
+    <div class="col-sm-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+        <div class="glass-card">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="text-muted small fw-semibold">Calories Burned</span>
+                <i class="fas fa-fire text-warning fs-4"></i>
+            </div>
+            <h3 class="fw-bold text-color mb-1">{{ stats.total_burned }} <small class="fs-6 text-muted">kcal</small></h3>
+            <div class="progress" style="height: 6px; background-color: var(--border-color);">
+                {% set burn_percent = (stats.total_burned / 500) * 100 %}
+                {% set burn_width = burn_percent if burn_percent < 100 else 100 %}
+                <div class="progress-bar bg-warning" style="width: {{ burn_width }}%"></div>
+            </div>
+            <span class="small text-muted mt-2 d-block">Target active burn: 500 kcal</span>
+        </div>
+    </div>
+    
+    <!-- BMI -->
+    <div class="col-sm-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+        <div class="glass-card">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="text-muted small fw-semibold">Body Mass Index (BMI)</span>
+                <i class="fas fa-weight fs-4 text-info"></i>
+            </div>
+            <h3 class="fw-bold text-color mb-1">{{ stats.bmi }}</h3>
+            
+            {% if stats.bmi_category == 'Underweight' %}
+                <span class="stat-badge badge-bmi-under">{{ stats.bmi_category }}</span>
+            {% elif stats.bmi_category == 'Normal weight' %}
+                <span class="stat-badge badge-bmi-normal">{{ stats.bmi_category }}</span>
+            {% elif stats.bmi_category == 'Overweight' %}
+                <span class="stat-badge badge-bmi-over">{{ stats.bmi_category }}</span>
+            {% else %}
+                <span class="stat-badge badge-bmi-obese">{{ stats.bmi_category }}</span>
+            {% endif %}
+            <span class="small text-muted d-block mt-2">Vitals: {{ current_user.weight }}kg / {{ current_user.height }}cm</span>
+        </div>
+    </div>
+    
+    <!-- Net Balance -->
+    <div class="col-sm-6 col-lg-3" data-aos="zoom-in" data-aos-delay="400">
+        <div class="glass-card">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="text-muted small fw-semibold">Net Energy Balance</span>
+                <i class="fas fa-scale-balanced fs-4 text-primary"></i>
+            </div>
+            <h3 class="fw-bold text-color mb-1">{{ stats.net_calc.balance }} <small class="fs-6 text-muted">kcal</small></h3>
+            <span class="small d-block text-truncate {% if stats.net_calc.balance > 0 %}text-danger{% else %}text-success{% endif %}">
+                Trend: {{ stats.net_calc.trend }}
+            </span>
+            <span class="small text-muted mt-2 d-block text-truncate">Weekly Trend: {{ stats.net_calc.weekly_change_kg }} kg</span>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions Logger forms -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-6" data-aos="fade-right">
+        <div class="glass-card">
+            <h5 class="text-color fw-bold mb-3"><i class="fas fa-glass-water text-primary me-2"></i> Log Vitals (Water & Sleep)</h5>
+            <form action="{{ url_for('dashboard.index') }}" method="GET" class="row g-3">
+                <div class="col-sm-6">
+                    <label class="form-label small text-muted">Water Intake (ml)</label>
+                    <input type="number" step="250" class="form-control form-control-custom" name="water" value="{{ water_ml }}" placeholder="e.g. 2000">
+                </div>
+                <div class="col-sm-6">
+                    <label class="form-label small text-muted">Sleep Duration (Hours)</label>
+                    <input type="number" step="0.5" class="form-control form-control-custom" name="sleep" value="{{ sleep_hours }}" placeholder="e.g. 8">
+                </div>
+                <div class="col-12 mt-3">
+                    <button type="submit" class="btn btn-custom btn-custom-primary py-2 w-100">Save Vital Parameters</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="col-lg-6" data-aos="fade-left">
+        <div class="glass-card">
+            <h5 class="text-color fw-bold mb-3"><i class="fas fa-lightbulb text-warning me-2"></i> Daily Clinical Observations</h5>
+            <div class="overflow-auto" style="max-height: 140px;">
+                {% for tip in recs.lifestyle_tips %}
+                    <div class="d-flex gap-2 mb-2">
+                        <i class="fas fa-circle-check text-info mt-1"></i>
+                        <span class="small text-muted">{{ tip }}</span>
+                    </div>
+                {% else %}
+                    <span class="small text-muted">Complete water, sleep, and caloric trackers to initialize clinician logs.</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Graph Charts Row -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-8" data-aos="fade-right">
+        <div class="glass-card">
+            <h5 class="text-color fw-bold mb-3">Weekly Calorie Consumption vs Burn Trend</h5>
+            <div style="position: relative; height: 300px;">
+                <canvas id="caloriesTrendChart"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4" data-aos="fade-left">
+        <div class="glass-card">
+            <h5 class="text-color fw-bold mb-3">Today's Macronutrients</h5>
+            <div style="position: relative; height: 300px;" class="d-flex align-items-center justify-content-center">
+                <canvas id="macrosChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Clinical Recommendations Panel -->
+<div class="row g-4 mb-4">
+    <!-- Food Plan -->
+    <div class="col-md-6" data-aos="fade-right">
+        <div class="glass-card h-100">
+            <h5 class="text-color fw-bold border-bottom pb-2 mb-3">
+                <i class="fas fa-carrot text-success me-2"></i> Recommended Nutrition Plan
+            </h5>
+            <p class="small text-muted fw-semibold">{{ recs.food_recs.description }}</p>
+            <ul class="list-group list-group-flush" style="background: transparent;">
+                {% for item in recs.food_recs['items'] %}
+                    <li class="list-group-item bg-transparent text-color border-0 px-0 py-2 small">
+                        <strong style="color: #319795;">{{ item.name }}:</strong> {{ item.reason }}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Exercise Plan -->
+    <div class="col-md-6" data-aos="fade-left">
+        <div class="glass-card h-100">
+            <h5 class="text-color fw-bold border-bottom pb-2 mb-3">
+                <i class="fas fa-dumbbell text-warning me-2"></i> Recommended Exercise Regimen
+            </h5>
+            <p class="small text-muted fw-semibold">Adjecent matches from our workout recommendation engine:</p>
+            <div class="list-group list-group-flush">
+                {% for ex in recs.workout_recs[:4] %}
+                    <div class="d-flex justify-content-between align-items-center py-2 border-bottom border-light border-opacity-10">
+                        <span class="small text-color fw-bold">{{ ex.name }}</span>
+                        <span class="badge {% if ex.intensity == 'High' %}bg-danger{% elif ex.intensity == 'Moderate' %}bg-warning text-dark{% else %}bg-info{% endif %}">{{ ex.intensity }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4" data-aos="fade-up">
+    <!-- Prediction History shortcuts -->
+    <div class="col-md-12">
+        <div class="glass-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="text-color fw-bold mb-0">Recent Calorie Predictions</h5>
+                <a href="{{ url_for('prediction.history') }}" class="btn btn-sm btn-custom btn-custom-secondary px-3 py-1">View Full History</a>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="table table-hover align-middle text-color">
+                    <thead>
+                        <tr class="text-muted border-bottom border-light border-opacity-10 small">
+                            <th>Workout Type</th>
+                            <th>Duration (Mins)</th>
+                            <th>Avg Heart Rate</th>
+                            <th>Avg Temp (°C)</th>
+                            <th>Calories Predicted</th>
+                            <th>Date Logged</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in recent_predictions %}
+                            <tr class="border-bottom border-light border-opacity-5">
+                                <td class="fw-bold">{{ record.exercise_type }}</td>
+                                <td>{{ record.duration }} mins</td>
+                                <td>{{ record.heart_rate }} BPM</td>
+                                <td>{{ record.body_temp }} °C</td>
+                                <td class="text-warning fw-bold">{{ record.predicted_calories }} kcal</td>
+                                <td class="text-muted small">{{ record.predicted_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-4 small">No prediction sessions logged yet.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Result - SmartFit AI{% endblock %}
+
+{% block content %}
+<div class="row g-4" data-aos="fade-up">
+    <div class="col-lg-7 mx-auto">
+        <!-- Result Card -->
+        <div class="glass-card text-center py-5 mb-4">
+            <div class="icon-box mb-4 bg-gradient-accent rounded-circle d-flex align-items-center justify-content-center mx-auto" style="width: 80px; height: 80px; color: white;">
+                <i class="fas fa-fire-flame-curved fs-1"></i>
+            </div>
+            
+            <span class="text-muted small fw-bold text-uppercase">AI Predicted Calorie Expenditure</span>
+            <h1 class="fw-extrabold text-color display-4 mt-2 mb-1">
+                <span class="text-gradient-accent">{{ result.predicted_calories }}</span>
+            </h1>
+            <p class="text-muted fs-5 mb-4">kilocalories burned</p>
+
+            <!-- Stats row -->
+            <div class="row g-0 border border-light border-opacity-10 rounded-4 text-start mx-3 mb-4">
+                <div class="col-6 col-md-3 p-3 border-end border-light border-opacity-10">
+                    <span class="small text-muted d-block">Workout</span>
+                    <strong class="text-color">{{ result.exercise_type }}</strong>
+                </div>
+                <div class="col-6 col-md-3 p-3 border-end border-light border-opacity-10">
+                    <span class="small text-muted d-block">Duration</span>
+                    <strong class="text-color">{{ result.duration }} mins</strong>
+                </div>
+                <div class="col-6 col-md-3 p-3 border-end border-light border-opacity-10">
+                    <span class="small text-muted d-block">Intensity</span>
+                    <span class="badge fs-6 {% if 'Maximum' in intensity %}bg-danger{% elif 'Heavy' in intensity %}bg-warning text-dark{% elif 'Moderate' in intensity %}bg-info{% else %}bg-secondary{% endif %}">
+                        {{ intensity.split('(')[0].strip() }}
+                    </span>
+                </div>
+                <div class="col-6 col-md-3 p-3">
+                    <span class="small text-muted d-block">Efficiency</span>
+                    <strong class="text-color">{{ efficiency }} kcal/min</strong>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex flex-wrap gap-3 justify-content-center">
+                <a href="{{ url_for('prediction.form') }}" class="btn btn-custom btn-custom-secondary px-4 py-2">
+                    <i class="fas fa-plus me-2"></i>Add Another Exercise
+                </a>
+                <a href="{{ url_for('reports.generate') }}" class="btn btn-custom btn-custom-primary px-4 py-2">
+                    <i class="fas fa-file-pdf me-2"></i>Download Full Report
+                </a>
+                <a href="{{ url_for('dashboard.index') }}" class="btn btn-custom btn-custom-secondary px-4 py-2">
+                    <i class="fas fa-th-large me-2"></i>Go to Dashboard
+                </a>
+            </div>
+        </div>
+
+        <!-- Health Insight Card -->
+        <div class="glass-card">
+            <h5 class="text-color fw-bold mb-3"><i class="fas fa-lightbulb text-warning me-2"></i>Session Insight</h5>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="p-3 rounded-3 border border-light border-opacity-10">
+                        <span class="small text-muted d-block">Heart Rate</span>
+                        <strong class="text-color">{{ result.heart_rate }} BPM</strong>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-3 rounded-3 border border-light border-opacity-10">
+                        <span class="small text-muted d-block">Body Temperature</span>
+                        <strong class="text-color">{{ result.body_temp }} °C</strong>
+                    </div>
+                </div>
+                {% if result.steps %}
+                <div class="col-md-6">
+                    <div class="p-3 rounded-3 border border-light border-opacity-10">
+                        <span class="small text-muted d-block">Steps Walked</span>
+                        <strong class="text-color">{{ result.steps }} steps</strong>
+                    </div>
+                </div>
+                {% endif %}
+                {% if result.distance %}
+                <div class="col-md-6">
+                    <div class="p-3 rounded-3 border border-light border-opacity-10">
+                        <span class="small text-muted d-block">Distance Covered</span>
+                        <strong class="text-color">{{ result.distance }} km</strong>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="alert border-0 mt-3 mb-0" style="background: rgba(49,151,149,0.12);">
+                <i class="fas fa-circle-info text-info me-2"></i>
+                <span class="small text-color">This session has been automatically saved to your <strong>Exercise History</strong>. 
+                You can <a href="{{ url_for('prediction.history') }}" class="text-decoration-none fw-bold" style="color: #4fd1c5;">view all records</a> or 
+                <a href="{{ url_for('reports.generate') }}" class="text-decoration-none fw-bold" style="color: #4fd1c5;">download a PDF report</a> anytime.</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}User Profile - SmartFit AI{% endblock %}
+
+{% block content %}
+<div class="row g-4" data-aos="fade-up">
+    <div class="col-lg-8 mx-auto">
+        <div class="glass-card">
+            <h4 class="fw-bold text-color mb-3"><i class="fas fa-id-card text-gradient-accent me-2"></i> Update Metabolic Profile</h4>
+            <p class="text-muted small">Modify physical parameters used to calculate active calories, BMR, and daily targets.</p>
+            
+            <form action="{{ url_for('dashboard.profile') }}" method="POST" class="mt-4">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="name" class="form-label text-color small fw-semibold">Name</label>
+                        <input type="text" class="form-control form-control-custom" id="name" name="name" value="{{ current_user.name }}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="age" class="form-label text-color small fw-semibold">Age (Years)</label>
+                        <input type="number" class="form-control form-control-custom" id="age" name="age" value="{{ current_user.age }}" required>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <label for="gender" class="form-label text-color small fw-semibold">Gender</label>
+                        <select class="form-select form-control-custom" id="gender" name="gender" required>
+                            <option value="Male" {% if current_user.gender == 'Male' %}selected{% endif %}>Male</option>
+                            <option value="Female" {% if current_user.gender == 'Female' %}selected{% endif %}>Female</option>
+                            <option value="Other" {% if current_user.gender == 'Other' %}selected{% endif %}>Other</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="height" class="form-label text-color small fw-semibold">Height (cm)</label>
+                        <input type="number" step="0.1" class="form-control form-control-custom" id="height" name="height" value="{{ current_user.height }}" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="weight" class="form-label text-color small fw-semibold">Weight (kg)</label>
+                        <input type="number" step="0.1" class="form-control form-control-custom" id="weight" name="weight" value="{{ current_user.weight }}" required>
+                    </div>
+                    
+                    <div class="col-12 mt-3">
+                        <label for="goal" class="form-label text-color small fw-semibold">Goal Profile</label>
+                        <select class="form-select form-control-custom" id="goal" name="goal" required>
+                            <option value="Weight Loss" {% if current_user.goal == 'Weight Loss' %}selected{% endif %}>Weight Loss (Caloric Deficit)</option>
+                            <option value="Weight Gain" {% if current_user.goal == 'Weight Gain' %}selected{% endif %}>Weight Gain (Caloric Surplus)</option>
+                            <option value="Maintain Weight" {% if current_user.goal == 'Maintain Weight' %}selected{% endif %}>Maintain Weight (Isocaloric Balance)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-custom btn-custom-primary w-100 py-3 mt-4">Save Profile Vitals</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

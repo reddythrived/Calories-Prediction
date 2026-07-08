@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Nutrition History - SmartFit AI{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4" data-aos="fade-down">
+    <h3 class="fw-bold text-color"><i class="fas fa-history text-gradient-accent me-2"></i> Food Intake History</h3>
+    <a href="{{ url_for('food.tracker') }}" class="btn btn-custom btn-custom-secondary btn-sm"><i class="fas fa-arrow-left"></i> Back to Tracker</a>
+</div>
+
+<div class="glass-card" data-aos="fade-up">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle text-color">
+            <thead>
+                <tr class="text-muted border-bottom border-light border-opacity-10 small">
+                    <th>Meal Category</th>
+                    <th>Food Item</th>
+                    <th>Portions Logged</th>
+                    <th>Total Calories</th>
+                    <th>Date Logged</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in records %}
+                    <tr class="border-bottom border-light border-opacity-5">
+                        <td><span class="badge bg-secondary">{{ log.meal_type }}</span></td>
+                        <td class="fw-bold">{{ log.food_name }}</td>
+                        <td>{{ log.quantity }} serving(s)</td>
+                        <td class="text-success fw-bold">{{ log.calories * log.quantity }} kcal</td>
+                        <td class="text-muted small">{{ log.logged_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4 small">No food entry records found in history.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

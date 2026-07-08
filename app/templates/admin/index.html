@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Console - SmartFit AI{% endblock %}
+
+{% block content %}
+<div class="mb-4" data-aos="fade-down">
+    <h3 class="fw-bold text-color text-danger"><i class="fas fa-user-shield me-2"></i> System Administration Control</h3>
+    <p class="text-muted small">Monitor system usage metrics, user directories, and manage accounts.</p>
+</div>
+
+<!-- Aggregates cards -->
+<div class="row g-4 mb-4" data-aos="fade-up">
+    <div class="col-sm-6 col-lg-3">
+        <div class="glass-card">
+            <span class="text-muted small fw-semibold">Total Platform Users</span>
+            <h3 class="fw-bold text-color mt-1 mb-0">{{ total_users }}</h3>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="glass-card">
+            <span class="text-muted small fw-semibold">Active Calorie Predictions</span>
+            <h3 class="fw-bold text-color mt-1 mb-0">{{ total_predictions }}</h3>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="glass-card">
+            <span class="text-muted small fw-semibold">Total Food Logs</span>
+            <h3 class="fw-bold text-color mt-1 mb-0">{{ total_food_logs }}</h3>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="glass-card">
+            <span class="text-muted small fw-semibold">PDF Reports Exported</span>
+            <h3 class="fw-bold text-color mt-1 mb-0">{{ total_reports }}</h3>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <!-- Users list -->
+    <div class="col-lg-8" data-aos="fade-right">
+        <div class="glass-card">
+            <h5 class="text-color fw-bold border-bottom pb-2 mb-3">User Accounts Directory</h5>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle text-color">
+                    <thead>
+                        <tr class="text-muted small border-bottom border-light border-opacity-10">
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Goal</th>
+                            <th>Admin?</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                            <tr class="border-bottom border-light border-opacity-5">
+                                <td class="fw-bold">{{ user.name }}</td>
+                                <td class="small text-muted">{{ user.email }}</td>
+                                <td>{{ user.age }} yrs</td>
+                                <td>{{ user.gender }}</td>
+                                <td><span class="badge bg-secondary">{{ user.goal }}</span></td>
+                                <td>
+                                    {% if user.is_admin %}
+                                        <span class="badge bg-danger">Admin</span>
+                                    {% else %}
+                                        <span class="badge bg-light text-dark">User</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end">
+                                    {% if user.id != current_user.id %}
+                                        <form action="{{ url_for('admin.delete_user', user_id=user.id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this user? All their prediction/food/report logs will be deleted permanently.');">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger py-1 px-2">
+                                                <i class="fas fa-trash"></i> Delete
+                                            </button>
+                                        </form>
+                                    {% else %}
+                                        <span class="text-muted small">Self</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Goals distribution stats -->
+    <div class="col-lg-4" data-aos="fade-left">
+        <div class="glass-card h-100">
+            <h5 class="text-color fw-bold border-bottom pb-2 mb-3">Goal Distributions</h5>
+            <ul class="list-group list-group-flush" style="background: transparent;">
+                <div class="d-flex justify-content-between py-2 border-bottom border-light border-opacity-10">
+                    <span class="small text-muted">Weight Loss Focus:</span>
+                    <strong class="text-color">{{ goals_stats['Weight Loss'] }} users</strong>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom border-light border-opacity-10">
+                    <span class="small text-muted">Weight Gain Focus:</span>
+                    <strong class="text-color">{{ goals_stats['Weight Gain'] }} users</strong>
+                </div>
+                <div class="d-flex justify-content-between py-2 border-bottom border-light border-opacity-10">
+                    <span class="small text-muted">Maintenance Focus:</span>
+                    <strong class="text-color">{{ goals_stats['Maintain Weight'] }} users</strong>
+                </div>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

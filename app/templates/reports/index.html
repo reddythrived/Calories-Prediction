@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Health Reports - SmartFit AI{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4" data-aos="fade-down">
+    <h3 class="fw-bold text-color"><i class="fas fa-file-medical text-gradient-accent me-2"></i> Clinical PDF Reports</h3>
+    
+    <!-- Generate Report trigger -->
+    <a href="{{ url_for('reports.generate') }}" class="btn btn-custom btn-custom-primary">
+        <i class="fas fa-plus me-2"></i> Generate New Daily Report
+    </a>
+</div>
+
+<div class="row g-4">
+    <!-- Reports list -->
+    <div class="col-lg-8" data-aos="fade-right">
+        <div class="glass-card">
+            <h5 class="text-color fw-bold border-bottom pb-2 mb-3">Saved Reports Archive</h5>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle text-color">
+                    <thead>
+                        <tr class="text-muted small border-bottom border-light border-opacity-10">
+                            <th>Report ID</th>
+                            <th>Scope</th>
+                            <th>Date Generated</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for report in reports %}
+                            <tr class="border-bottom border-light border-opacity-5">
+                                <td class="fw-bold text-gradient-accent">SF-REP-{{ report.id }}</td>
+                                <td><span class="badge bg-info">{{ report.report_type }}</span></td>
+                                <td class="text-muted small">{{ report.generated_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                                <td class="text-end">
+                                    <a href="{{ url_for('reports.download', report_id=report.id) }}" class="btn btn-sm btn-custom btn-custom-primary px-3 py-1 fw-bold">
+                                        <i class="fas fa-file-pdf me-1"></i> Download PDF
+                                    </a>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4 small">No PDF reports generated yet. Click "Generate" to construct your first clinic evaluation statement.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Report description info -->
+    <div class="col-lg-4" data-aos="fade-left">
+        <div class="glass-card h-100 d-flex flex-column justify-content-between">
+            <div>
+                <h5 class="text-color fw-bold border-bottom pb-2 mb-3">Report Contents</h5>
+                <p class="small text-muted mb-2">Each clinical statement contains details of:</p>
+                <ul class="list-group list-group-flush mb-4" style="background: transparent;">
+                    <li class="list-group-item bg-transparent text-color border-0 px-0 py-1 small"><i class="fas fa-check text-success me-2"></i> Patient profile details</li>
+                    <li class="list-group-item bg-transparent text-color border-0 px-0 py-1 small"><i class="fas fa-check text-success me-2"></i> Metabolic baseline benchmarks (BMI, Resting Burn, Maintenance Needs)</li>
+                    <li class="list-group-item bg-transparent text-color border-0 px-0 py-1 small"><i class="fas fa-check text-success me-2"></i> Caloric budgets and net balances</li>
+                    <li class="list-group-item bg-transparent text-color border-0 px-0 py-1 small"><i class="fas fa-check text-success me-2"></i> Data visualization metrics</li>
+                    <li class="list-group-item bg-transparent text-color border-0 px-0 py-1 small"><i class="fas fa-check text-success me-2"></i> Graph-engine workout & nutrition guidelines</li>
+                </ul>
+            </div>
+            
+            <div class="alert alert-info border-0 mb-0 small">
+                <i class="fas fa-info-circle me-1"></i> Report generation takes ~1 second to render embedded charts and PDF structures.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

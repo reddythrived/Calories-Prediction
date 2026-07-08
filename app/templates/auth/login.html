@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Log In - SmartFit AI{% endblock %}
+
+{% block public_content %}
+<div class="container py-5 d-flex align-items-center justify-content-center" style="min-height: 80vh;">
+    <div class="row w-100 justify-content-center">
+        <div class="col-md-6 col-lg-5" data-aos="fade-up">
+            <div class="glass-card">
+                <div class="text-center mb-4">
+                    <i class="fas fa-heartbeat text-gradient-accent fs-1 mb-2"></i>
+                    <h2 class="fw-bold text-color">Welcome Back</h2>
+                    <p class="text-muted">Enter credentials to access fitness console</p>
+                </div>
+                
+                <form action="{{ url_for('auth.login') }}" method="POST" autocomplete="off">
+                    <div class="mb-3">
+                        <label for="email" class="form-label text-color small fw-semibold">Email Address</label>
+                        <input type="email" class="form-control form-control-custom" id="email" name="email" required placeholder="name@example.com">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between">
+                            <label for="password" class="form-label text-color small fw-semibold">Password</label>
+                            <a href="{{ url_for('auth.forgot_password') }}" class="small text-decoration-none" style="color: #319795;">Forgot Password?</a>
+                        </div>
+                        <input type="password" class="form-control form-control-custom" id="password" name="password" required placeholder="Enter password">
+                    </div>
+                    
+                    <div class="mb-4 form-check">
+                        <input type="checkbox" class="form-check-input" id="remember" name="remember" style="background-color: rgba(255,255,255,0.05); border-color: var(--border-color);">
+                        <label class="form-check-label text-muted small" for="remember">Remember me for 30 days</label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-custom btn-custom-primary w-100 py-3">Access Account</button>
+                </form>
+                
+                <div class="text-center mt-4">
+                    <p class="text-muted small">New to SmartFit? <a href="{{ url_for('auth.register') }}" class="text-decoration-none fw-bold" style="color: #319795;">Create an account</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
