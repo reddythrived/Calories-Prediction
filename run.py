@@ -27,6 +27,9 @@ def check_and_train_model():
             except Exception as e:
                 print(f"Auto-training failed: {str(e)}")
 
+# Run at module level so Gunicorn (and __main__) both trigger initialization
+check_and_train_model()
+
 if __name__ == '__main__':
-    check_and_train_model()
-    app.run(debug=True, port=5000)
+    app.run(debug=False, port=5000)
+

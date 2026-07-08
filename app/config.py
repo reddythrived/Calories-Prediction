@@ -1,7 +1,8 @@
 import os
 
 class Config:
-    SECRET_KEY = os.environ.get('SECRET_KEY', 'de69f332a68894df0530777174db4983')
+    # Set SECRET_KEY as a Secret in HuggingFace Space → Settings → Variables and secrets
+    SECRET_KEY = os.environ.get('SECRET_KEY', 'dev-fallback-change-in-production-hf')
     SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL', 'sqlite:///calorie_app.db')
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     
