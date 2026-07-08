@@ -16,3 +16,8 @@ instance/
 reports/*.pdf
 *.pdf
 generate_project_report.py
+
+# ML binary files (auto-generated at runtime, excluded from git)
+*.joblib
+app/static/ml_plots/*.png
+app/static/ml_plots/*.jpg
