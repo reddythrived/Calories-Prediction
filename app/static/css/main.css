@@ -321,17 +321,284 @@ body.light-theme .form-control-custom option {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
 }
 
-/* Responsive Overrides */
-@media(max-width: 992px) {
+/* ============================================================
+   MOBILE NAVIGATION — Top Bar & Slide-in Sidebar Drawer
+   ============================================================ */
+
+/* Mobile top bar — visible only on small screens when authenticated */
+.mobile-topbar {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 900;
+    height: 60px;
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 16px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Hamburger toggle button */
+.sidebar-toggle-btn {
+    background: none;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 10px;
+    transition: var(--transition);
+    line-height: 1;
+}
+.sidebar-toggle-btn:hover {
+    background: var(--border-color);
+}
+
+/* Fullscreen overlay behind sidebar */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 990;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/* Chart containers — make height adjustable via class */
+.chart-container {
+    position: relative;
+    height: 300px;
+}
+
+/* ============================================================
+   TABLET (≤992px) — Sidebar becomes a slide-in drawer
+   ============================================================ */
+@media (max-width: 991.98px) {
+
+    /* Show mobile top bar */
+    .mobile-topbar {
+        display: flex;
+    }
+
+    /* Push content down below top bar */
     .sidebar-layout {
         flex-direction: column;
+        padding-top: 60px;
     }
+
+    /* Sidebar becomes a fixed left drawer */
     .sidebar {
-        width: 100%;
-        min-height: auto;
-        padding: 15px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 1000;
+        width: 280px;
+        min-height: 100vh;
+        padding: 20px 16px 30px;
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow-y: auto;
+        box-shadow: 4px 0 32px rgba(0, 0, 0, 0.4);
     }
+    .sidebar.mobile-open {
+        transform: translateX(0);
+    }
+
+    /* Main content goes full width */
     .main-content {
+        width: 100%;
+        padding: 24px 16px;
+        min-height: calc(100vh - 60px);
+    }
+
+    /* Smaller hero title on tablets */
+    .hero-title {
+        font-size: 2.4rem;
+    }
+
+    /* Hero section padding */
+    .hero-section {
+        padding: 80px 0 50px;
+        min-height: auto;
+    }
+
+    /* Let hero image show below text on tablet */
+    .hero-section .col-lg-6:last-child {
+        margin-top: 30px;
+    }
+
+    /* Reduce glass card padding slightly */
+    .glass-card {
         padding: 20px;
+    }
+
+    /* Theme toggle — slightly smaller */
+    .theme-toggle-btn {
+        bottom: 20px;
+        right: 16px;
+        width: 50px;
+        height: 50px;
+        font-size: 1.3rem;
+    }
+
+    /* Prevent hover lift on glass cards (touch devices) */
+    .glass-card:hover {
+        transform: none;
+    }
+}
+
+/* ============================================================
+   MOBILE (≤767px) — Phone landscape / small tablets
+   ============================================================ */
+@media (max-width: 767.98px) {
+
+    /* Hero */
+    .hero-title {
+        font-size: 2rem;
+    }
+    .hero-section {
+        padding: 70px 0 40px;
+    }
+    /* Stack CTA buttons on mobile */
+    .hero-section .d-flex.gap-3 {
+        flex-wrap: wrap;
+    }
+
+    /* Shrink chart area */
+    .chart-container {
+        height: 240px;
+    }
+
+    /* Score circle */
+    .score-circle {
+        width: 130px;
+        height: 130px;
+        font-size: 1.7rem;
+    }
+
+    /* Glass card tighter */
+    .glass-card {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    /* Table — allow horizontal scroll */
+    .table-responsive {
+        border-radius: 10px;
+    }
+
+    /* Sidebar nav link — slightly bigger tap target */
+    .nav-link-custom {
+        padding: 16px 18px;
+        font-size: 1rem;
+    }
+
+    /* Button sizing */
+    .btn-custom {
+        padding: 10px 22px;
+    }
+
+    /* Landing feature cards - allow scroll without tight padding */
+    .glass-card p.text-muted {
+        font-size: 0.9rem;
+    }
+}
+
+/* ============================================================
+   SMALL PHONES (≤575px) — iPhone SE / compact Android
+   ============================================================ */
+@media (max-width: 575.98px) {
+
+    /* Hero typography */
+    .hero-title {
+        font-size: 1.75rem;
+        line-height: 1.25;
+    }
+    .hero-section .fs-5 {
+        font-size: 1rem !important;
+    }
+
+    /* Main content — minimal margins */
+    .main-content {
+        padding: 16px 12px;
+    }
+
+    /* Glass card */
+    .glass-card {
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    /* Compact chart */
+    .chart-container {
+        height: 200px;
+    }
+
+    /* Score circle smaller */
+    .score-circle {
+        width: 110px;
+        height: 110px;
+        font-size: 1.5rem;
+    }
+
+    /* Navbar public buttons — stack on small phones */
+    .navbar .navbar-nav {
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px 0;
+    }
+    .navbar .btn-custom {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Theme toggle — stay out of nav */
+    .theme-toggle-btn {
+        bottom: 16px;
+        right: 12px;
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+    }
+
+    /* Dashboard stat section labels - truncate gracefully */
+    .dashboard-stat-label {
+        font-size: 0.75rem;
+    }
+
+    /* Sidebar brand text - smaller on mobile */
+    .sidebar-brand {
+        font-size: 1.2rem;
+        margin-bottom: 24px;
+    }
+
+    /* User badge in sidebar */
+    .user-badge h6 {
+        font-size: 0.85rem;
+    }
+
+    /* Improve table readability on tiny screens */
+    .table th, .table td {
+        font-size: 0.78rem;
+        padding: 0.5rem 0.4rem;
+        white-space: nowrap;
+    }
+
+    /* Landing feature section heading */
+    .hero-section ~ section h2.fs-1 {
+        font-size: 1.6rem !important;
     }
 }

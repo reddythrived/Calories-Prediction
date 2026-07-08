@@ -30,9 +30,27 @@
     </button>
 
     {% if current_user.is_authenticated %}
+
+    <!-- Mobile Top Bar (hidden on desktop, shown on ≤992px) -->
+    <div class="mobile-topbar" id="mobile-topbar">
+        <button class="sidebar-toggle-btn" id="sidebar-toggle-btn" aria-label="Open navigation menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        <a class="fw-bold text-color d-flex align-items-center gap-2 text-decoration-none" href="{{ url_for('landing') }}" style="font-size:1.1rem;">
+            <i class="fas fa-heartbeat text-gradient-accent"></i>
+            <span>SmartFit AI</span>
+        </a>
+        <button class="sidebar-toggle-btn" id="theme-toggle-btn-mobile" aria-label="Toggle theme" style="border:none; font-size:1.2rem;">
+            <i class="fas fa-sun"></i>
+        </button>
+    </div>
+
+    <!-- Sidebar overlay (click to close) -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
     <div class="sidebar-layout">
         <!-- Sidebar Navigation -->
-        <aside class="sidebar">
+        <aside class="sidebar" id="main-sidebar">
             <div class="sidebar-brand">
                 <i class="fas fa-heartbeat text-gradient-accent"></i>
                 <span>SmartFit AI</span>
@@ -92,7 +110,7 @@
                 {% endif %}
                 
                 <li class="nav-item mt-4 border-top pt-3">
-                    <a href="{{ url_for('auth.logout') }}" class="nav-link-custom text-danger">
+                    <a href="{{ url_for('auth.logout') }}" class="nav-link-custom text-danger" id="sidebar-nav-logout">
                         <i class="fas fa-sign-out-alt"></i> Logout
                     </a>
                 </li>
