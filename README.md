@@ -97,3 +97,27 @@ Execute pytest verification suite:
 python -m pytest tests/ -v
 ```
 *Current test metrics: **14 Passed / 100% Code Integrity Check**.*
+
+---
+
+## ⚡ Preventing Sleep (Keep Alive)
+
+Free tier hosting providers like **Hugging Face Spaces** or **Render** automatically put the application to sleep after a period of inactivity (typically 48 hours for Hugging Face Spaces). To ensure your deployed application is always awake and responsive, you can use any of the following methods:
+
+### Method 1: GitHub Actions (Automated & Free)
+We have configured a GitHub Actions workflow in [.github/workflows/keep_alive.yml](file:///.github/workflows/keep_alive.yml) that automatically pings your app every 12 hours.
+1. Push this project to a GitHub repository.
+2. Go to your repository settings: **Settings > Secrets and variables > Actions**.
+3. Click **New repository secret**.
+4. Name: `DEPLOYED_URL`
+5. Value: Your deployed URL (e.g., `https://huggingface.co/spaces/YOUR_USERNAME/YOUR_SPACE_NAME` or your Render URL).
+6. Enable actions in your repository if they are not already enabled.
+
+### Method 2: Free External Pingers (Recommended)
+You can set up a free service to ping your URL every 15-30 minutes:
+* **UptimeRobot**: Register a free account at [uptimerobot.com](https://uptimerobot.com), create an **HTTP(s)** monitor pointing to your deployed URL, and set the interval to 15 or 30 minutes.
+* **cron-job.org**: Set up a free cron job at [cron-job.org](https://cron-job.org/) that performs a daily or hourly GET request to your URL.
+
+### Method 3: Upgrade Hardware Tier
+If using Hugging Face Spaces, you can upgrade the space's Hardware Tier to a paid option (e.g., Upgrade to custom CPU or GPU) which supports the "Always On" configuration, keeping the instance active indefinitely without external pings.
+

@@ -152,7 +152,7 @@ class FoodBST:
     def _inorder_recursive(self, root, results):
         if root:
             self._inorder_recursive(root.left, results)
-            results.append({'name': root.key, **root.value})
+            results.append(root.value)
             self._inorder_recursive(root.right, results)
 
     def search_prefix(self, prefix):
@@ -166,13 +166,19 @@ class FoodBST:
         return results
 
     def _search_prefix_recursive(self, root, prefix, results):
-        if root:
-            if root.key.startswith(prefix):
-                results.append({'name': root.key, **root.value})
-            # We can search both sides because starts_with isn't strictly greater/less
+        if root is None:
+            return
+        
+        if root.key.startswith(prefix):
+            val = dict(root.value)
+            val['name'] = root.key
+            results.append(val)
             self._search_prefix_recursive(root.left, prefix, results)
             self._search_prefix_recursive(root.right, prefix, results)
-
+        elif root.key > prefix:
+            self._search_prefix_recursive(root.left, prefix, results)
+        else:
+            self._search_prefix_recursive(root.right, prefix, results)
 
 class WorkoutGraph:
     """

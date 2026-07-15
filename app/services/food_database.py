@@ -39,6 +39,7 @@ class FoodItem:
 
     def to_dict(self):
         return {
+            'name': self._name,
             'calories': self._calories,
             'protein': self._protein,
             'carbs': self._carbs,

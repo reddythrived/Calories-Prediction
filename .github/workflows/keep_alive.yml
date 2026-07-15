@@ -1,0 +1,32 @@
+name: Keep Alive
+
+on:
+  schedule:
+    # Run every 12 hours (Hugging Face Spaces sleep after 48 hours of inactivity, so 12 hours is extremely safe)
+    - cron: '0 */12 * * *'
+  workflow_dispatch: # Allows manual triggering
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Deployed Application
+        run: |
+          # You can set the DEPLOYED_URL secret in your GitHub repository:
+          # Settings -> Secrets and variables -> Actions -> New repository secret
+          # Name: DEPLOYED_URL, Value: <your-space-or-app-url>
+          #
+          # Alternatively, you can directly replace the URL variable below:
+          URL="${{ secrets.DEPLOYED_URL }}"
+          if [ -z "$URL" ]; then
+            URL="https://reddythrived-smartfit-ai.hf.space/"
+          fi
+          
+          echo "Sending keep-alive ping to $URL..."
+          RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" "$URL")
+          echo "Response code: $RESPONSE"
+          if [ "$RESPONSE" -ge 200 ] && [ "$RESPONSE" -lt 400 ]; then
+            echo "Successfully pinged application. It is active!"
+          else
+            echo "Pinged application but received status code: $RESPONSE (it might be starting up or sleeping, which will wake it up)"
+          fi
