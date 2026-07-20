@@ -1,3 +1,13 @@
+---
+title: Smartfit Ai
+emoji: 🚀
+colorFrom: gray
+colorTo: gray
+sdk: docker
+pinned: false
+app_port: 7860
+---
+
 # AI-Powered Smart Calorie Intake & Burn Prediction System with Health Analytics
 
 An enterprise-ready, full-stack fitness and health analytics portal. This project combines clinical diagnostics, custom data structures and algorithms (DSA), and machine learning regression pipelines to calculate, track, and recommend personalized conditioning plans.
